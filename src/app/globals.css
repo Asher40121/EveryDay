@@ -1,0 +1,70 @@
+@import "tailwindcss";
+
+/* Original look for an unofficial concept: warm neutrals with one green accent. Follows the system light/dark setting. */
+:root {
+  --bg: #f4f0e8;
+  --surface: #fffdf9;
+  --surface-2: #f1ece3;
+  --line: #e3dccf;
+  --ink: #1f1d1a;
+  --muted: #5e5850;
+  --accent: #2f6b4f;
+  --accent-ink: #ffffff;
+  --accent-soft: #e1eee6;
+  --warn: #8a5300;
+  --warn-soft: #f8ead3;
+  --bezel: #1c1b19;
+  --lock: linear-gradient(160deg, #3a5a4a, #1f2d27 60%, #141a17);
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #141412;
+    --surface: #1d1c19;
+    --surface-2: #26241f;
+    --line: #34312b;
+    --ink: #eeeae3;
+    --muted: #aaa398;
+    --accent: #7cc29a;
+    --accent-ink: #10231a;
+    --accent-soft: #1f3329;
+    --warn: #f0b45a;
+    --warn-soft: #3a2c16;
+    --bezel: #000000;
+    color-scheme: dark;
+  }
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-line: var(--line);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+  --color-accent-ink: var(--accent-ink);
+  --color-accent-soft: var(--accent-soft);
+  --color-warn: var(--warn);
+  --color-warn-soft: var(--warn-soft);
+  --color-bezel: var(--bezel);
+  --font-sans: var(--font-figtree), ui-sans-serif, system-ui, sans-serif;
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+
+@keyframes rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+.rise { animation: rise 220ms ease-out both; }

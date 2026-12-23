@@ -19,17 +19,17 @@ One public web page that works two ways:
 ## Screens (each one is a step in the presenter panel)
 | # | Moment | Screen | What it shows |
 |---|---|---|---|
-| 1 | Start today | Welcome | "Let's plan the 17 days left this month," not a blank month |
+| 1 | Start today | Welcome | "Let’s plan the 18 days left in October," not a blank month |
 | 2 | Start today | Quick setup | 3 questions: money in the bank, next paycheck, bills still due |
 | 3 | Start today | Pick your first win | Suggested goal: $150 to a starter emergency fund, or extra on the smallest debt |
 | 4 | Next step | Home | The plan, one "next step" card and goal progress |
 | 5 | Next step | Doing a step | Assign a paycheck, check 2 transactions, move $40 to the goal |
-| 6 | Comeback | Reminder | A notification naming the goal: "You're $60 from your first $150" |
+| 6 | Comeback | Reminder | A notification naming the goal: "You’re $110 from your first $150 win" |
 | 7 | Comeback | 3-step return | Confirm balance, check upcoming bills, adjust the plan; old items go to "sort later" |
 | 8 | The win | Month-end | Dollars moved, what it means, and a fresh start for next month that keeps history |
 | 9 | Month two | New home | A full month planned, the next goal set |
 
-**Time controls:** presenter buttons jump to **Day 1, Day 6, Day 21 (after 9 quiet days), and Day 31**, so you never have to fake it live.
+**Time controls:** presenter buttons jump to **Oct 14, Oct 18, Oct 27 (after 9 quiet days), Oct 31 and Nov 1**, so you never have to fake it live.
 
 ## Look and feel
 - An original design: warm neutrals and one green accent. No EveryDollar or Ramsey logos, colors or fonts.
