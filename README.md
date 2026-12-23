@@ -9,10 +9,17 @@ If a new budgeter makes one real money move in month one, and can never fall too
 
 See the [one-page brief](docs/BRIEF.md) for the problem, the evidence, the metrics and what was cut.
 
-## Presenting it
-- **On a laptop:** the phone sits beside presenter notes with a talking point and evidence for each of the nine steps. Use **Next/Back**, the **← →** keys, or tap the phone. **Demo time** buttons jump to Oct 14, 18, 27, 31 and Nov 1.
-- **On a phone:** open the link and tap through it. Hide the notes for a clean view.
-- [Customer interview script](docs/INTERVIEW_SCRIPT.md) · [Prototype plan](docs/PROTOTYPE_PLAN.md)
+## How the page is organized
+The page reads top to bottom as a story for someone new to EveryDollar:
+1. **What is EveryDollar?** The app, zero-based budgeting and the words used on the page.
+2. **The problem:** why the first month decides whether someone keeps budgeting.
+3. **What customers say:** real review quotes and the Month Close signal.
+4. **The idea:** the bet, and four moments that each answer one customer problem.
+5. **Try it:** the tappable prototype with step notes. Use **Next/Back**, the **← →** keys or tap the phone. **Demo time** jumps to Oct 14, 18, 27, 31 and Nov 1.
+6. **How we'd know:** the metrics and the test plan.
+7. **What I left out:** cut ideas and open questions.
+
+[Customer interview script](docs/INTERVIEW_SCRIPT.md) · [Prototype plan](docs/PROTOTYPE_PLAN.md)
 
 ## Privacy
 No accounts, tracking, analytics or bank connections. Nothing is stored; reloading starts over.

@@ -1,5 +1,5 @@
 "use client";
-// The page: a tappable phone prototype, demo time controls and a presenter panel that follows along.
+// The tappable phone prototype, demo time controls and step notes that follow along.
 import { useEffect, useReducer, useState, type Dispatch } from "react";
 import { STEP_COUNT, TIME_STOPS, initialState, reduce, stepOf, type Action, type State } from "@/lib/flow";
 import { dateLabel } from "@/lib/scenario";
@@ -7,14 +7,13 @@ import { STEPS } from "@/lib/steps";
 import { Comeback, Home, MonthEnd, MonthTwo, PickWin, Reminder, Review, Setup, Welcome } from "./Screens";
 import { Check } from "./ui";
 
-const REPO = "https://github.com/Asher40121/EveryDay";
-
-export function Prototype() {
+/** Section 5 of the story: the tappable phone, demo time controls and step notes that follow along. */
+export function PrototypeDemo() {
   const [state, dispatch] = useReducer(reduce, undefined, initialState);
   const [notes, setNotes] = useState(true);
   const step = stepOf(state);
 
-  // Arrow keys move between presenter steps, except while typing in a field.
+  // Arrow keys move between steps, except while typing in a field.
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       const t = e.target as HTMLElement | null;
@@ -28,45 +27,24 @@ export function Prototype() {
   }, [step]);
 
   return (
-    <div className="flex min-h-screen flex-col">
-      <header className="border-b border-line">
-        <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-x-4 gap-y-2 px-4 py-3">
-          <div className="mr-auto">
-            <h1 className="text-lg leading-tight font-bold">First Win</h1>
-            <p className="text-sm text-muted">Keeping first-time budgeters going into month two</p>
-          </div>
-          <p className="rounded-full border border-line px-3 py-1 text-xs text-muted">
-            Unofficial concept for EveryDollar · Not affiliated with Ramsey Solutions · Fictional data
-          </p>
-          <button
-            type="button"
-            onClick={() => setNotes((n) => !n)}
-            aria-pressed={notes}
-            className="rounded-full border border-line px-3 py-1 text-xs font-semibold"
-          >
-            {notes ? "Hide presenter notes" : "Show presenter notes"}
-          </button>
-        </div>
-      </header>
-
-      <main className={`mx-auto grid w-full max-w-6xl flex-1 gap-8 px-4 py-6 ${notes ? "lg:grid-cols-[400px_minmax(0,1fr)]" : ""}`}>
+    <div>
+      <div className="mb-4 flex justify-end">
+        <button
+          type="button"
+          onClick={() => setNotes((n) => !n)}
+          aria-pressed={notes}
+          className="rounded-full border border-line px-3 py-1 text-xs font-semibold"
+        >
+          {notes ? "Hide step notes" : "Show step notes"}
+        </button>
+      </div>
+      <div className={`grid gap-8 ${notes ? "lg:grid-cols-[400px_minmax(0,1fr)]" : ""}`}>
         <div className="flex flex-col items-center gap-4">
           <Phone state={state} dispatch={dispatch} />
           <TimeBar day={state.day} dispatch={dispatch} />
         </div>
         {notes && <Presenter step={step} dispatch={dispatch} />}
-      </main>
-
-      <footer className="border-t border-line">
-        <div className="mx-auto max-w-6xl px-4 py-4 text-xs text-muted">
-          <p>
-            <span className="font-semibold text-ink">How this works and what&rsquo;s stored:</span> nothing. No accounts, no tracking, no bank
-            connections. What you tap stays in this browser tab and resets when you reload. Jordan and every number are fictional. Quotes come
-            from public app reviews and published research.{" "}
-            <a className="underline" href={REPO}>Source on GitHub</a>.
-          </p>
-        </div>
-      </footer>
+      </div>
     </div>
   );
 }
@@ -144,7 +122,7 @@ function Presenter({ step, dispatch }: { step: number; dispatch: Dispatch<Action
   const note = STEPS[step - 1];
   const go = (n: number) => dispatch({ type: "jump", step: n });
   return (
-    <aside aria-label="Presenter notes" className="flex flex-col gap-5 lg:pt-2">
+    <aside aria-label="Step notes" className="flex flex-col gap-5 lg:pt-2">
       <div className="rounded-3xl border border-line bg-surface p-5 sm:p-6">
         <div className="flex items-center justify-between gap-3 text-sm">
           <span className="rounded-full bg-accent-soft px-3 py-1 font-semibold text-accent">{note.moment}</span>

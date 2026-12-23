@@ -52,6 +52,8 @@
   --font-sans: var(--font-figtree), ui-sans-serif, system-ui, sans-serif;
 }
 
+html { scroll-behavior: smooth; }
+
 body {
   background: var(--bg);
   color: var(--ink);
@@ -63,6 +65,7 @@ body {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
 
